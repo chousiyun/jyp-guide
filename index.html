@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JYP 娛樂 旗下團體導覽</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6C63FF;
+      --secondary: #A78BFA;
+      --dark: #4C1D95;
+      --bg: #F8F7FF;
+      --accent: #60A5FA;
+      --text: #1E1B4B;
+      --card-bg: #FFFFFF;
+      --girl-tag: #F0ABFC;
+      --boy-tag: #93C5FD;
+      --girl-tag-text: #7E22CE;
+      --boy-tag-text: #1D4ED8;
+      --shadow: rgba(108,99,255,0.15);
+      --shadow-hover: rgba(108,99,255,0.30);
+      --nav-height: 70px;
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: var(--nav-height);
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 3px; }
+
+    /* ── Pages ── */
+    .page {
+      display: none;
+      padding: 24px 16px 32px;
+      max-width: 800px;
+      margin: 0 auto;
+      animation: fadeIn 0.35s ease;
+    }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Bottom Nav ── */
+    nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: var(--nav-height);
+      background: white;
+      display: flex;
+      border-top: 2px solid #EDE9FE;
+      z-index: 1000;
+      box-shadow: 0 -4px 20px var(--shadow);
+    }
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #9CA3AF;
+      font-size: 11px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 500;
+      transition: color 0.2s, transform 0.2s;
+      padding: 6px 0;
+    }
+    .nav-btn .nav-icon { font-size: 22px; line-height: 1; transition: transform 0.2s; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active .nav-icon { transform: scale(1.2); }
+    .nav-btn:hover { color: var(--primary); }
+
+    /* ── Section Titles ── */
+    .section-title {
+      font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: var(--dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ────────────────────────────────── HOME ── */
+    .home-header {
+      text-align: center;
+      padding: 32px 16px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+      border-radius: var(--radius);
+      color: white;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .home-header::before {
+      content: '🎵';
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.08;
+      top: -20px; right: -20px;
+    }
+    .logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 2.4rem;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .logo-sub {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 4px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .home-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 16px;
+      line-height: 1.4;
+    }
+    .home-desc { font-size: 0.85rem; opacity: 0.8; margin-top: 8px; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .info-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .info-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px var(--shadow-hover); }
+    .info-card .ic-emoji { font-size: 2rem; margin-bottom: 8px; }
+    .info-card .ic-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .info-card .ic-label { font-size: 0.8rem; color: #6B7280; margin-top: 4px; }
+
+    .welcome-card {
+      background: linear-gradient(120deg, #EDE9FE, #DBEAFE);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--primary);
+    }
+    .welcome-card p { font-size: 0.95rem; line-height: 1.7; color: var(--text); }
+
+    /* ────────────────────────────────── GROUPS ── */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 7px 18px;
+      border-radius: 50px;
+      border: 2px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .group-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 1.5px solid transparent;
+    }
+    .group-card:hover { transform: translateY(-4px); box-shadow: 0 10px 35px var(--shadow-hover); border-color: var(--secondary); }
+
+    .group-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .group-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+    .group-note { font-size: 0.75rem; color: #F87171; margin-top: 2px; font-weight: 500; }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .tag-girl { background: var(--girl-tag); color: var(--girl-tag-text); }
+    .tag-boy  { background: var(--boy-tag);  color: var(--boy-tag-text); }
+
+    .group-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .meta-item { font-size: 0.85rem; color: #6B7280; display: flex; align-items: center; gap: 4px; }
+    .meta-item strong { color: var(--text); }
+
+    .songs-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .song-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(120deg, #EDE9FE, #DBEAFE);
+      color: var(--dark);
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+    }
+    .song-chip:hover {
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow-hover);
+    }
+
+    .toggle-btn {
+      background: none;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .toggle-btn:hover { background: var(--primary); color: white; }
+
+    .members-list {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #EDE9FE;
+    }
+    .members-list.open { display: flex; }
+    .member-chip {
+      background: var(--bg);
+      border: 1.5px solid var(--secondary);
+      color: var(--dark);
+      padding: 5px 13px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* ────────────────────────────────── QUIZ ── */
+    .quiz-header {
+      background: linear-gradient(135deg, var(--primary), var(--dark));
+      border-radius: var(--radius);
+      padding: 24px;
+      color: white;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .quiz-header h2 { font-family: 'Poppins', sans-serif; font-size: 1.3rem; font-weight: 800; }
+    .quiz-header p { font-size: 0.85rem; opacity: 0.85; margin-top: 6px; }
+
+    .quiz-progress-bar {
+      background: #EDE9FE;
+      border-radius: 50px;
+      height: 8px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 50px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text { font-size: 0.82rem; color: #6B7280; text-align: right; margin-bottom: 20px; }
+
+    .quiz-question-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      box-shadow: 0 4px 20px var(--shadow);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .quiz-member-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin: 8px 0 4px;
+    }
+    .quiz-q-label { font-size: 0.9rem; color: #6B7280; }
+
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .quiz-opt-btn {
+      background: var(--card-bg);
+      border: 2px solid var(--secondary);
+      color: var(--text);
+      padding: 14px 10px;
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+    .quiz-opt-btn:hover:not(:disabled) { background: var(--primary); color: white; border-color: var(--primary); transform: translateY(-2px); }
+    .quiz-opt-btn.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .quiz-opt-btn.wrong   { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+    .quiz-opt-btn:disabled { cursor: default; }
+
+    .quiz-feedback {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      min-height: 28px;
+      margin-bottom: 8px;
+    }
+    .quiz-next-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .quiz-next-btn:hover { opacity: 0.88; transform: translateY(-2px); }
+    .quiz-next-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+    .quiz-result {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+    .result-emoji { font-size: 4rem; margin-bottom: 12px; }
+    .result-score {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .result-comment { font-size: 1rem; color: var(--text); margin: 12px 0 24px; line-height: 1.6; }
+    .retry-btn {
+      background: linear-gradient(90deg, var(--primary), var(--dark));
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .retry-btn:hover { opacity: 0.85; }
+
+    /* ────────────────────────────────── MUSIC ── */
+    .mood-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 28px; }
+    .mood-btn {
+      padding: 22px 14px;
+      border-radius: var(--radius);
+      border: 2.5px solid transparent;
+      background: var(--card-bg);
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 16px var(--shadow);
+      transition: all 0.25s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .mood-btn:hover, .mood-btn.active { transform: translateY(-4px); box-shadow: 0 10px 30px var(--shadow-hover); }
+    .mood-btn.active { border-color: var(--primary); }
+    .mood-btn .mood-emoji { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+    .mood-btn .mood-label { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+    .mood-btn .mood-sub { font-size: 0.75rem; color: #9CA3AF; margin-top: 2px; }
+
+    .music-result { display: none; }
+    .music-result.show { display: block; animation: fadeIn 0.35s ease; }
+    .music-result-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .song-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 14px var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-left: 4px solid var(--primary);
+    }
+    .song-card:hover { transform: translateX(4px); box-shadow: 0 6px 22px var(--shadow-hover); }
+    .song-card-left .song-title { font-weight: 800; font-size: 0.95rem; color: var(--dark); }
+    .song-card-left .song-group { font-size: 0.8rem; color: var(--primary); font-weight: 600; margin-top: 2px; }
+    .song-year { background: var(--bg); border-radius: 50px; padding: 3px 10px; font-size: 0.78rem; color: #6B7280; font-weight: 600; }
+    .song-card-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .song-mv-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 10px;
+      border-radius: 50px;
+      background: #FEE2E2;
+      color: #DC2626;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .song-mv-mini:hover { background: #EF4444; color: white; transform: scale(1.05); }
+
+    /* ────────────────────────────────── RANDOM SONG GACHA ── */
+    .home-gacha-cta {
+      background: linear-gradient(135deg, #F5F3FF 0%, #FDF2F8 55%, #EFF6FF 100%);
+      border: 2px dashed var(--secondary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 6px 24px var(--shadow);
+    }
+    .home-gacha-cta h3 {
+      font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+    .home-gacha-cta p {
+      font-size: 0.85rem;
+      color: #6B7280;
+      margin-bottom: 14px;
+    }
+
+    .gacha-box {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F5F3FF 60%, #FDF2F8 100%);
+      border: 2px solid #E9D5FF;
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 30px var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .gacha-box::before {
+      content: '♪';
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      font-size: 2.2rem;
+      color: var(--secondary);
+      opacity: 0.25;
+      animation: floatNote 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .gacha-box::after {
+      content: '♫';
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      font-size: 1.7rem;
+      color: #F472B6;
+      opacity: 0.22;
+      animation: floatNote 3.8s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+    @keyframes floatNote {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-7px) rotate(6deg); }
+    }
+
+    .gacha-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .gacha-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #F472B6, #A78BFA, #60A5FA);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 50px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .gacha-title {
+      font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .gacha-sub {
+      font-size: 0.84rem;
+      color: #6B7280;
+      margin-top: 4px;
+    }
+
+    .gacha-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #7C3AED 0%, #EC4899 55%, #3B82F6 100%);
+      background-size: 200% 200%;
+      color: white;
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-family: 'Noto Sans TC', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.32);
+      transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
+    }
+    .gacha-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.36);
+      background-position: right center;
+    }
+    .gacha-btn:active:not(:disabled) { transform: scale(0.97); }
+    .gacha-btn:disabled { opacity: 0.72; cursor: wait; }
+    .gacha-btn-wrap { text-align: center; }
+
+    .gacha-rolling {
+      display: none;
+      margin-top: 16px;
+      padding: 18px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px dashed var(--secondary);
+      text-align: center;
+    }
+    .gacha-rolling.show { display: block; animation: fadeIn 0.2s ease; }
+    .gacha-rolling-label { font-size: 0.82rem; color: var(--primary); font-weight: 700; margin-bottom: 6px; }
+    .gacha-rolling-name {
+      font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--dark);
+      min-height: 1.8em;
+      animation: popPulse 0.16s ease infinite alternate;
+    }
+    @keyframes popPulse { from { transform: scale(0.97); opacity: 0.82; } to { transform: scale(1.03); opacity: 1; } }
+
+    .gacha-card {
+      display: none;
+      margin-top: 18px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px;
+      border: 1.5px solid #DDD6FE;
+      box-shadow: 0 8px 24px rgba(108, 99, 255, 0.14);
+      position: relative;
+      z-index: 1;
+    }
+    .gacha-card.show { display: block; animation: cardReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gacha-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .gacha-song-title {
+      font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.25;
+    }
+    .gacha-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      align-items: center;
+    }
+    .gacha-group-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .gacha-year-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 50px;
+      background: #F3F4F6;
+      color: #4B5563;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .gacha-note-pill {
+      font-size: 0.72rem;
+      color: #DC2626;
+      background: #FEF2F2;
+      padding: 3px 9px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .gacha-reason {
+      background: linear-gradient(120deg, #F5F3FF, #EFF6FF);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .gacha-reason strong { color: var(--dark); }
+
+    .gacha-video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0F172A;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+    }
+    .gacha-video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .gacha-thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background-color: #0F172A;
+      background-size: cover;
+      background-position: center;
+      color: white;
+      overflow: hidden;
+    }
+    .gacha-thumb-fallback::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.65) 100%);
+      transition: background 0.25s;
+    }
+    .gacha-thumb-fallback:hover::before {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.5) 100%);
+    }
+    .gacha-play-badge {
+      position: relative;
+      z-index: 1;
+      width: 68px;
+      height: 48px;
+      border-radius: 14px;
+      background: #EF4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .gacha-thumb-fallback:hover .gacha-play-badge {
+      transform: scale(1.1);
+      background: #DC2626;
+    }
+    .gacha-thumb-caption {
+      position: relative;
+      z-index: 1;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+    .gacha-mode-btn {
+      border: 1.5px solid #DDD6FE;
+      background: #F5F3FF;
+      color: var(--dark);
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: 'Noto Sans TC', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .gacha-mode-btn:hover { background: var(--secondary); color: white; border-color: var(--secondary); }
+
+    .gacha-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .gacha-hint {
+      font-size: 0.75rem;
+      color: #6B7280;
+    }
+    .gacha-yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 50px;
+      background: #EF4444;
+      color: white;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .gacha-yt-link:hover { background: #DC2626; transform: translateY(-1px); }
+
+    .gacha-history {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #E9D5FF;
+      position: relative;
+      z-index: 1;
+    }
+    .gacha-history.show { display: block; }
+    .gacha-history-label { font-size: 0.76rem; color: #6B7280; font-weight: 700; margin-bottom: 8px; }
+    .gacha-history-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .gacha-history-chip {
+      border: 1.5px solid #DDD6FE;
+      background: white;
+      color: var(--dark);
+      padding: 4px 11px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: 'Noto Sans TC', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .gacha-history-chip:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .music-sub-heading {
+      font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ────────────────────────────────── ABOUT ── */
+    .about-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      color: white;
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero::after {
+      content: '🎶';
+      position: absolute;
+      font-size: 100px;
+      opacity: 0.06;
+      bottom: -10px; left: -10px;
+    }
+    .about-hero h2 { font-family: 'Poppins', sans-serif; font-size: 1.8rem; font-weight: 800; }
+    .about-hero .founded { font-size: 0.9rem; opacity: 0.82; margin-top: 8px; letter-spacing: 2px; }
+
+    .about-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+    .about-section h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .about-section p { font-size: 0.88rem; line-height: 1.8; color: #4B5563; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 18px 10px;
+      text-align: center;
+      box-shadow: 0 4px 16px var(--shadow);
+      border-bottom: 3px solid var(--primary);
+    }
+    .stat-card .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-card .stat-label { font-size: 0.72rem; color: #6B7280; margin-top: 4px; font-weight: 600; }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .logo-text { font-size: 1.8rem; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .mood-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="page-home" class="page active">
+  <div class="home-header">
+    <div class="logo-text">🎵 JYP</div>
+    <div class="logo-sub">Entertainment</div>
+    <div class="home-title">旗下團體完整導覽</div>
+    <div class="home-desc">探索 JYP 大家族的精彩音樂世界 ✨</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="ic-emoji">🎤</div>
+      <div class="ic-num">9</div>
+      <div class="ic-label">旗下團體</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-emoji">⭐</div>
+      <div class="ic-num">28+</div>
+      <div class="ic-label">年榮耀歷史</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-emoji">👩‍🎤</div>
+      <div class="ic-num">5</div>
+      <div class="ic-label">女子團體</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-emoji">👨‍🎤</div>
+      <div class="ic-num">4</div>
+      <div class="ic-label">男子團體</div>
+    </div>
+  </div>
+
+  <div class="home-gacha-cta">
+    <h3>🎰 今日隨機推歌機</h3>
+    <p>選擇困難發作了嗎？交給命運幫你抽一首 JYP 旗下團體的必聽神曲吧！</p>
+    <button class="gacha-btn" onclick="goToRandomSong()">🎲 不知道聽什麼？抽一首！</button>
+  </div>
+
+  <div class="welcome-card">
+    <p>🌟 歡迎來到 <strong>JYP 娛樂旗下團體導覽</strong>！在這裡你可以探索 TWICE、ITZY、NMIXX、Stray Kids 等精彩團體的資訊，挑戰測驗，使用「今日隨機推歌機」或依心情探索歌曲推薦！</p>
+  </div>
+
+  <div class="welcome-card" style="border-left-color: var(--accent); background: linear-gradient(120deg,#DBEAFE,#EDE9FE);">
+    <p>💡 點選下方導覽列來探索各個頁面 — <strong>🎤 團體</strong>、<strong>🎯 測驗</strong>、<strong>🎵 音樂</strong>、<strong>ℹ️ 關於</strong></p>
+  </div>
+</div>
+
+<!-- ══════════════ GROUPS ══════════════ -->
+<div id="page-groups" class="page">
+  <div class="section-title">🎤 旗下團體</div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterGroups('all', this)">全部</button>
+    <button class="filter-btn" onclick="filterGroups('girl', this)">👩 女團</button>
+    <button class="filter-btn" onclick="filterGroups('boy', this)">👨 男團</button>
+  </div>
+
+  <div id="groups-container">
+
+    <!-- TWICE -->
+    <div class="group-card" data-type="girl">
+      <div class="group-header">
+        <div>
+          <div class="group-name">TWICE</div>
+        </div>
+        <span class="tag tag-girl">👩 女團</span>
+      </div>
+      <div class="group-meta">
+        <span class="meta-item">👥 <strong>9人</strong></span>
+        <span class="meta-item">📅 出道 <strong>2015.10</strong></span>
+        <span class="meta-item">🏷 JYP</span>
+      </div>
+      <div class="songs-list">
+        <a class="song-chip" href="https://www.youtube.com/watch?v=c7rCyll5AeY" target="_blank" rel="noopener noreferrer" title="觀看 Cheer Up 官方 MV">▶ Cheer Up</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=ePpPVE-GGJw" target="_blank" rel="noopener noreferrer" title="觀看 TT 官方 MV">▶ TT</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=kOHB85vDuow" target="_blank" rel="noopener noreferrer" title="觀看 Fancy 官方 MV">▶ Fancy</a>
+      </div>
+      <button class="toggle-btn" onclick="toggleMembers(this)">👀 查看成員</button>
+      <div class="members-list">
+        <span class="member-chip">Nayeon</span><span class="member-chip">Jeongyeon</span>
+        <span class="member-chip">Momo</span><span class="member-chip">Sana</span>
+        <span class="member-chip">Jihyo</span><span class="member-chip">Mina</span>
+        <span class="member-chip">Dahyun</span><span class="member-chip">Chaeyoung</span>
+        <span class="member-chip">Tzuyu</span>
+      </div>
+    </div>
+
+    <!-- ITZY -->
+    <div class="group-card" data-type="girl">
+      <div class="group-header">
+        <div><div class="group-name">ITZY</div></div>
+        <span class="tag tag-girl">👩 女團</span>
+      </div>
+      <div class="group-meta">
+        <span class="meta-item">👥 <strong>5人</strong></span>
+        <span class="meta-item">📅 出道 <strong>2019.02</strong></span>
+        <span class="meta-item">🏷 JYP</span>
+      </div>
+      <div class="songs-list">
+        <a class="song-chip" href="https://www.youtube.com/watch?v=pNfTK39k55U" target="_blank" rel="noopener noreferrer" title="觀看 DALLA DALLA 官方 MV">▶ DALLA DALLA</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=fE2h3lGlOsk" target="_blank" rel="noopener noreferrer" title="觀看 Wannabe 官方 MV">▶ Wannabe</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=MjCZfZfucEc" target="_blank" rel="noopener noreferrer" title="觀看 LOCO 官方 MV">▶ LOCO</a>
+      </div>
+      <button class="toggle-btn" onclick="toggleMembers(this)">👀 查看成員</button>
+      <div class="members-list">
+        <span class="member-chip">Yeji</span><span class="member-chip">Lia</span>
+        <span class="member-chip">Ryujin</span><span class="member-chip">Chaeryeong</span>
+        <span class="member-chip">Yuna</span>
+      </div>
+    </div>
+
+    <!-- NMIXX -->
+    <div class="group-card" data-type="girl">
+      <div class="group-header">
+        <div><div class="group-name">NMIXX</div></div>
+        <span class="tag tag-girl">👩 女團</span>
+      </div>
+      <div class="group-meta">
+        <span class="meta-item">👥 <strong>6人</strong></span>
+        <span class="meta-item">📅 出道 <strong>2022.02</strong></span>
+        <span class="meta-item">🏷 JYP</span>
+      </div>
+      <div class="songs-list">
+        <a class="song-chip" href="https://www.youtube.com/watch?v=3GWscde8rM8" target="_blank" rel="noopener noreferrer" title="觀看 O.O 官方 MV">▶ O.O</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=EDnwWcFpObo" target="_blank" rel="noopener noreferrer" title="觀看 Love Me Like This 官方 MV">▶ Love Me Like This</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=p1bjnyDqI9k" target="_blank" rel="noopener noreferrer" title="觀看 DICE 官方 MV">▶ DICE</a>
+      </div>
+      <button class="toggle-btn" onclick="toggleMembers(this)">👀 查看成員</button>
+      <div class="members-list">
+        <span class="member-chip">Lily</span><span class="member-chip">Haewon</span>
+        <span class="member-chip">Sullyoon</span><span class="member-chip">Kyujin</span>
+        <span class="member-chip">Bae</span><span class="member-chip">Jiwoo</span>
+      </div>
+    </div>
+
+    <!-- Stray Kids -->
+    <div class="group-card" data-type="boy">
+      <div class="group-header">
+        <div><div class="group-name">Stray Kids</div></div>
+        <span class="tag tag-boy">👨 男團</span>
+      </div>
+      <div class="group-meta">
+        <span class="meta-item">👥 <strong>8人</strong></span>
+        <span class="meta-item">📅 出道 <strong>2018.03</strong></span>
+        <span class="meta-item">🏷 JYP</span>
+      </div>
+      <div class="songs-list">
+        <a class="song-chip" href="https://www.youtube.com/watch?v=TQTlCHxyuu8" target="_blank" rel="noopener noreferrer" title="觀看 God's Menu 官方 MV">▶ God's Menu</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=Dab4EENTW5I" target="_blank" rel="noopener noreferrer" title="觀看 MIROH 官方 MV">▶ MIROH</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=GH66aDut538" target="_blank" rel="noopener noreferrer" title="觀看 DOMINO 官方 UNVEIL 影片">▶ DOMINO</a>
+      </div>
+      <button class="toggle-btn" onclick="toggleMembers(this)">👀 查看成員</button>
+      <div class="members-list">
+        <span class="member-chip">Bang Chan</span><span class="member-chip">Lee Know</span>
+        <span class="member-chip">Changbin</span><span class="member-chip">Hyunjin</span>
+        <span class="member-chip">Han</span><span class="member-chip">Felix</span>
+        <span class="member-chip">Seungmin</span><span class="member-chip">I.N</span>
+      </div>
+    </div>
+
+    <!-- DAY6 -->
+    <div class="group-card" data-type="boy">
+      <div class="group-header">
+        <div><div class="group-name">DAY6</div></div>
+        <span class="tag tag-boy">👨 男團</span>
+      </div>
+      <div class="group-meta">
+        <span class="meta-item">👥 <strong>4人</strong></span>
+        <span class="meta-item">📅 出道 <strong>2015.09</strong></span>
+        <span class="meta-item">🏷 JYP</span>
+      </div>
+      <div class="songs-list">
+        <a class="song-chip" href="https://www.youtube.com/watch?v=EwLMA5XYnKI" target="_blank" rel="noopener noreferrer" title="觀看 I Loved You 官方 MV">▶ I Loved You</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=x3sFsHrUyLQ" target="_blank" rel="noopener noreferrer" title="觀看 Congratulations 官方 MV">▶ Congratulations</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=k8gx-C7GCGU" target="_blank" rel="noopener noreferrer" title="觀看 Zombie 官方 MV">▶ Zombie</a>
+      </div>
+      <button class="toggle-btn" onclick="toggleMembers(this)">👀 查看成員</button>
+      <div class="members-list">
+        <span class="member-chip">Sungjin</span><span class="member-chip">Young K</span>
+        <span class="member-chip">Wonpil</span><span class="member-chip">Dowoon</span>
+      </div>
+    </div>
+
+    <!-- 2PM -->
+    <div class="group-card" data-type="boy">
+      <div class="group-header">
+        <div><div class="group-name">2PM</div></div>
+        <span class="tag tag-boy">👨 男團</span>
+      </div>
+      <div class="group-meta">
+        <span class="meta-item">👥 <strong>6人</strong></span>
+        <span class="meta-item">📅 出道 <strong>2008.09</strong></span>
+        <span class="meta-item">🏷 JYP</span>
+      </div>
+      <div class="songs-list">
+        <a class="song-chip" href="https://www.youtube.com/watch?v=cUgReo37ECw" target="_blank" rel="noopener noreferrer" title="觀看 Again &amp; Again 官方 MV">▶ Again &amp; Again</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=bKtvDv7eykg" target="_blank" rel="noopener noreferrer" title="觀看 Heartbeat 官方 MV">▶ Heartbeat</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=KgrB2KBZws4" target="_blank" rel="noopener noreferrer" title="觀看 Hands Up 官方 MV">▶ Hands Up</a>
+      </div>
+      <button class="toggle-btn" onclick="toggleMembers(this)">👀 查看成員</button>
+      <div class="members-list">
+        <span class="member-chip">Junho</span><span class="member-chip">Taecyeon</span>
+        <span class="member-chip">Wooyoung</span><span class="member-chip">Chansung</span>
+        <span class="member-chip">Nichkhun</span><span class="member-chip">Junsu</span>
+      </div>
+    </div>
+
+    <!-- GOT7 -->
+    <div class="group-card" data-type="boy">
+      <div class="group-header">
+        <div>
+          <div class="group-name">GOT7</div>
+          <div class="group-note">⚠️ 已於 2021 年離開 JYP，各自發展中</div>
+        </div>
+        <span class="tag tag-boy">👨 男團</span>
+      </div>
+      <div class="group-meta">
+        <span class="meta-item">👥 <strong>7人</strong></span>
+        <span class="meta-item">📅 出道 <strong>2014.01</strong></span>
+        <span class="meta-item">🏷 前JYP</span>
+      </div>
+      <div class="songs-list">
+        <a class="song-chip" href="https://www.youtube.com/watch?v=T0iPB_JyS5g" target="_blank" rel="noopener noreferrer" title="觀看 If You Do 官方 MV">▶ If You Do</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=O57jr1oZDIw" target="_blank" rel="noopener noreferrer" title="觀看 Hard Carry 官方 MV">▶ Hard Carry</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=IZ1t7CwfvEc" target="_blank" rel="noopener noreferrer" title="觀看 Never Ever 官方 MV">▶ Never Ever</a>
+      </div>
+      <button class="toggle-btn" onclick="toggleMembers(this)">👀 查看成員</button>
+      <div class="members-list">
+        <span class="member-chip">Jay B</span><span class="member-chip">Mark</span>
+        <span class="member-chip">Jackson</span><span class="member-chip">Jinyoung</span>
+        <span class="member-chip">Youngjae</span><span class="member-chip">BamBam</span>
+        <span class="member-chip">Yugyeom</span>
+      </div>
+    </div>
+
+    <!-- VCHA -->
+    <div class="group-card" data-type="girl">
+      <div class="group-header">
+        <div><div class="group-name">VCHA</div></div>
+        <span class="tag tag-girl">👩 女團</span>
+      </div>
+      <div class="group-meta">
+        <span class="meta-item">👥 <strong>6人</strong></span>
+        <span class="meta-item">📅 出道 <strong>2024</strong></span>
+        <span class="meta-item">🌍 全球團體</span>
+      </div>
+      <div class="songs-list">
+        <a class="song-chip" href="https://www.youtube.com/watch?v=rBHK8Z8cwmQ" target="_blank" rel="noopener noreferrer" title="觀看 Girls of the Year 官方 MV">▶ Girls of the Year</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=brCsmmAlsck" target="_blank" rel="noopener noreferrer" title="觀看 Only One 官方 Performance Video">▶ Only One</a>
+      </div>
+      <button class="toggle-btn" onclick="toggleMembers(this)">👀 查看成員</button>
+      <div class="members-list">
+        <span class="member-chip">Kendall</span><span class="member-chip">Kaylee</span>
+        <span class="member-chip">Lexi</span><span class="member-chip">Savanna</span>
+        <span class="member-chip">Camila</span><span class="member-chip">Chloe</span>
+      </div>
+    </div>
+
+    <!-- Xdinary Heroes -->
+    <div class="group-card" data-type="boy">
+      <div class="group-header">
+        <div><div class="group-name">Xdinary Heroes</div></div>
+        <span class="tag tag-boy">👨 男團</span>
+      </div>
+      <div class="group-meta">
+        <span class="meta-item">👥 <strong>6人</strong></span>
+        <span class="meta-item">📅 出道 <strong>2021.12</strong></span>
+        <span class="meta-item">🏷 JYP</span>
+      </div>
+      <div class="songs-list">
+        <a class="song-chip" href="https://www.youtube.com/watch?v=CL6wr7jozs8" target="_blank" rel="noopener noreferrer" title="觀看 test me 官方 MV">▶ test me</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=fGubAEGT8f4" target="_blank" rel="noopener noreferrer" title="觀看 Happy Death Day 官方 MV">▶ Happy Death Day</a>
+        <a class="song-chip" href="https://www.youtube.com/watch?v=YSZSCQkUnx4" target="_blank" rel="noopener noreferrer" title="觀看 Freakin' Bad 官方 MV">▶ Freakin' Bad</a>
+      </div>
+      <button class="toggle-btn" onclick="toggleMembers(this)">👀 查看成員</button>
+      <div class="members-list">
+        <span class="member-chip">Jungsu</span><span class="member-chip">Gaon</span>
+        <span class="member-chip">O.de</span><span class="member-chip">Hyeonki</span>
+        <span class="member-chip">Jooyeon</span><span class="member-chip">Gun-il</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<div id="page-quiz" class="page">
+  <div class="quiz-header">
+    <div style="font-size:2rem">🎯</div>
+    <h2>猜猜我是哪個團體？</h2>
+    <p>10道題目，考驗你對 JYP 的了解！</p>
+  </div>
+
+  <div id="quiz-game">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-bar" style="width:0%"></div></div>
+    <div class="quiz-progress-text" id="quiz-progress-text">第 1 題 / 共 10 題</div>
+
+    <div class="quiz-question-card">
+      <div class="quiz-q-label">這位成員屬於哪個 JYP 團體？</div>
+      <div class="quiz-member-name" id="quiz-member">—</div>
+    </div>
+
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="quiz-next-btn" id="quiz-next-btn" onclick="quizNext()" disabled>下一題 →</button>
+  </div>
+
+  <div id="quiz-result" class="quiz-result" style="display:none">
+    <div class="result-emoji" id="result-emoji">🎉</div>
+    <div class="result-score" id="result-score">10 / 10</div>
+    <div class="result-comment" id="result-comment">超棒！</div>
+    <button class="retry-btn" onclick="startQuiz()">🔄 再玩一次</button>
+  </div>
+</div>
+
+<!-- ══════════════ MUSIC ══════════════ -->
+<div id="page-music" class="page">
+  <div class="section-title">🎵 音樂探索與推薦</div>
+
+  <!-- 迷你今日隨機推歌機 -->
+  <div class="gacha-box" id="gacha-section">
+    <div class="gacha-header">
+      <div class="gacha-badge">✨ MINI GACHA · 今日限定</div>
+      <div class="gacha-title">🎰 今日隨機推歌機</div>
+      <div class="gacha-sub">點一下隨機抽出一首 JYPE 旗下團體歌曲，附推薦理由與 YouTube MV！</div>
+    </div>
+
+    <div class="gacha-btn-wrap">
+      <button class="gacha-btn" id="gacha-draw-btn" onclick="drawRandomSong()">🎲 不知道聽什麼？抽一首！</button>
+    </div>
+
+    <div class="gacha-rolling" id="gacha-rolling">
+      <div class="gacha-rolling-label">✨ 命運轉盤轉動中...</div>
+      <div class="gacha-rolling-name" id="gacha-rolling-name">🎵 隨機選歌中...</div>
+    </div>
+
+    <div class="gacha-card" id="gacha-card">
+      <div class="gacha-card-top">
+        <div>
+          <div class="gacha-song-title" id="gacha-song-title">—</div>
+          <div class="gacha-meta-row">
+            <span class="gacha-group-pill" id="gacha-group-pill">—</span>
+            <span class="gacha-year-pill" id="gacha-year-pill">📅 —</span>
+            <span class="gacha-note-pill" id="gacha-note-pill" style="display:none"></span>
+          </div>
+        </div>
+      </div>
+      <div class="gacha-reason" id="gacha-reason"></div>
+      <div class="gacha-video-wrap" id="gacha-video-wrap"></div>
+      <div class="gacha-card-footer">
+        <span class="gacha-hint" id="gacha-hint">💡 若播放器無法載入，可點右側直接前往 YouTube 觀看官方 MV</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="gacha-mode-btn" id="gacha-mode-btn" onclick="toggleEmbedMode()" style="display:none;">嘗試內嵌播放</button>
+          <a class="gacha-yt-link" id="gacha-yt-link" href="#" target="_blank" rel="noopener noreferrer">▶ 在 YouTube 開啟 MV</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gacha-history" id="gacha-history">
+      <div class="gacha-history-label">🕒 最近抽過的歌（點擊重溫）</div>
+      <div class="gacha-history-list" id="gacha-history-list"></div>
+    </div>
+  </div>
+
+  <div class="music-sub-heading">💿 心情音樂推薦</div>
+  <p style="font-size:0.88rem;color:#6B7280;margin-bottom:20px;">選擇你現在的心情，讓我為你推薦最適合的 JYP 歌曲！</p>
+
+  <div class="mood-grid">
+    <button class="mood-btn" onclick="showMusic('cute', this)">
+      <span class="mood-emoji">🌸</span>
+      <span class="mood-label">可愛 / 開心</span>
+      <span class="mood-sub">甜甜的好心情</span>
+    </button>
+    <button class="mood-btn" onclick="showMusic('hype', this)">
+      <span class="mood-emoji">💪</span>
+      <span class="mood-label">帥氣 / 有力量</span>
+      <span class="mood-sub">充滿能量！</span>
+    </button>
+    <button class="mood-btn" onclick="showMusic('sad', this)">
+      <span class="mood-emoji">🥺</span>
+      <span class="mood-label">悲傷 / 思念</span>
+      <span class="mood-sub">讓音樂陪伴你</span>
+    </button>
+    <button class="mood-btn" onclick="showMusic('chill', this)">
+      <span class="mood-emoji">😌</span>
+      <span class="mood-label">放鬆 / 舒服</span>
+      <span class="mood-sub">輕鬆愜意時刻</span>
+    </button>
+  </div>
+
+  <div id="music-result" class="music-result"></div>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div style="font-size:3rem">🎵</div>
+    <h2>JYP 娛樂</h2>
+    <div class="founded">JYP Entertainment · Est. 1997</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">28+</div>
+      <div class="stat-label">年歷史</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">9</div>
+      <div class="stat-label">旗下團體</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">位藝人</div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <h3>🏢 公司介紹</h3>
+    <p>JYP 娛樂（JYP Entertainment）是韓國三大娛樂公司之一，與 SM Entertainment 和 HYBE（前身 Big Hit）並列。公司位於首爾江南區，旗下擁有眾多知名偶像團體與個人藝人，在全球 K-POP 市場佔有舉足輕重的地位。</p>
+  </div>
+
+  <div class="about-section">
+    <h3>👤 創辦人</h3>
+    <p><strong>朴軫泳（Park Jin-young，英文名 J.Y. Park）</strong> 於 1997 年創立 JYP 娛樂。他本身也是知名歌手、詞曲創作人及製作人，以「Tell Me」、「Honey」等歌曲聞名，長年親自參與旗下藝人的製作與培訓。</p>
+  </div>
+
+  <div class="about-section">
+    <h3>⭐ 公司特色</h3>
+    <p>JYP 娛樂以「<strong>人品、音樂、表演</strong>」三大核心為公司理念，重視藝人的品格培養。旗下藝人不僅在南韓擁有龐大粉絲群，在全球各地——包括美國、日本、東南亞、台灣等——同樣廣受歡迎。TWICE 的日本市場成就、Stray Kids 的全球巡演、ITZY 的個性風格，都是公司多元發展的縮影。</p>
+  </div>
+
+  <div class="about-section">
+    <h3>🌟 公司座右銘</h3>
+    <p style="font-size:1rem;font-weight:700;color:var(--primary);text-align:center;padding:10px 0;">
+      "First, be a good person.<br>Then, be a good artist."
+    </p>
+    <p style="text-align:center;font-size:0.85rem;color:#6B7280;">先成為一個好人，再成為一個好藝術家。</p>
+  </div>
+
+  <div class="about-section">
+    <h3>🏆 重要里程碑</h3>
+    <p>
+      📅 <strong>1997</strong> — JYP 娛樂正式成立<br>
+      📅 <strong>2008</strong> — 2PM 出道，成為「Wild Beast Idol」代名詞<br>
+      📅 <strong>2015</strong> — TWICE 出道，席捲韓日市場<br>
+      📅 <strong>2018</strong> — Stray Kids 出道，自製自演引領新浪潮<br>
+      📅 <strong>2019</strong> — ITZY 出道，主打「我就是我」個性宣言<br>
+      📅 <strong>2022</strong> — NMIXX 出道，Mix-pop 概念震撼登場<br>
+      📅 <strong>2024</strong> — VCHA 出道，全球化戰略再下一城
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════ BOTTOM NAV ══════════════ -->
+<nav>
+  <button class="nav-btn active" data-page="home" onclick="showPage('home', this)">
+    <span class="nav-icon">🏠</span>首頁
+  </button>
+  <button class="nav-btn" data-page="groups" onclick="showPage('groups', this)">
+    <span class="nav-icon">🎤</span>團體
+  </button>
+  <button class="nav-btn" data-page="quiz" onclick="showPage('quiz', this)">
+    <span class="nav-icon">🎯</span>測驗
+  </button>
+  <button class="nav-btn" data-page="music" onclick="showPage('music', this)">
+    <span class="nav-icon">🎵</span>音樂
+  </button>
+  <button class="nav-btn" data-page="about" onclick="showPage('about', this)">
+    <span class="nav-icon">ℹ️</span>關於
+  </button>
+</nav>
+
+<script>
+  /* ── Navigation ── */
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ── Group filter ── */
+  function filterGroups(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#groups-container .group-card').forEach(card => {
+      if (type === 'all' || card.dataset.type === type) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  /* ── Toggle members ── */
+  function toggleMembers(btn) {
+    const list = btn.nextElementSibling;
+    const open = list.classList.toggle('open');
+    btn.textContent = open ? '🙈 收起成員' : '👀 查看成員';
+  }
+
+  /* ══════════ QUIZ ══════════ */
+  const quizData = [
+    { member: 'Nayeon',    group: 'TWICE' },
+    { member: 'Jeongyeon', group: 'TWICE' },
+    { member: 'Momo',      group: 'TWICE' },
+    { member: 'Sana',      group: 'TWICE' },
+    { member: 'Jihyo',     group: 'TWICE' },
+    { member: 'Mina',      group: 'TWICE' },
+    { member: 'Dahyun',    group: 'TWICE' },
+    { member: 'Chaeyoung', group: 'TWICE' },
+    { member: 'Tzuyu',     group: 'TWICE' },
+    { member: 'Yeji',      group: 'ITZY' },
+    { member: 'Lia',       group: 'ITZY' },
+    { member: 'Ryujin',    group: 'ITZY' },
+    { member: 'Chaeryeong',group: 'ITZY' },
+    { member: 'Yuna',      group: 'ITZY' },
+    { member: 'Lily',      group: 'NMIXX' },
+    { member: 'Haewon',    group: 'NMIXX' },
+    { member: 'Sullyoon',  group: 'NMIXX' },
+    { member: 'Kyujin',    group: 'NMIXX' },
+    { member: 'Bae',       group: 'NMIXX' },
+    { member: 'Jiwoo',     group: 'NMIXX' },
+    { member: 'Bang Chan', group: 'Stray Kids' },
+    { member: 'Lee Know',  group: 'Stray Kids' },
+    { member: 'Changbin',  group: 'Stray Kids' },
+    { member: 'Hyunjin',   group: 'Stray Kids' },
+    { member: 'Han',       group: 'Stray Kids' },
+    { member: 'Felix',     group: 'Stray Kids' },
+    { member: 'Seungmin',  group: 'Stray Kids' },
+    { member: 'I.N',       group: 'Stray Kids' },
+    { member: 'Sungjin',   group: 'DAY6' },
+    { member: 'Young K',   group: 'DAY6' },
+    { member: 'Wonpil',    group: 'DAY6' },
+    { member: 'Dowoon',    group: 'DAY6' },
+    { member: 'Junho',     group: '2PM' },
+    { member: 'Taecyeon',  group: '2PM' },
+    { member: 'Wooyoung',  group: '2PM' },
+    { member: 'Nichkhun',  group: '2PM' },
+    { member: 'Junsu',     group: '2PM' },
+    { member: 'Chansung',  group: '2PM' },
+    { member: 'Jay B',     group: 'GOT7' },
+    { member: 'Mark',      group: 'GOT7' },
+    { member: 'Jackson',   group: 'GOT7' },
+    { member: 'Jinyoung',  group: 'GOT7' },
+    { member: 'Youngjae',  group: 'GOT7' },
+    { member: 'BamBam',    group: 'GOT7' },
+    { member: 'Yugyeom',   group: 'GOT7' },
+  ];
+  const allGroups = ['TWICE','ITZY','NMIXX','Stray Kids','DAY6','2PM','GOT7'];
+
+  let quizQuestions = [];
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuiz() {
+    quizQuestions = shuffle(quizData).slice(0, 10);
+    quizIndex = 0;
+    quizScore = 0;
+    document.getElementById('quiz-game').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    quizAnswered = false;
+    const q = quizQuestions[quizIndex];
+    document.getElementById('quiz-member').textContent = q.member;
+    document.getElementById('quiz-bar').style.width = (quizIndex / 10 * 100) + '%';
+    document.getElementById('quiz-progress-text').textContent = '第 ' + (quizIndex + 1) + ' 題 / 共 10 題';
+    document.getElementById('quiz-feedback').textContent = '';
+    document.getElementById('quiz-next-btn').disabled = true;
+
+    // Build 4 options: correct + 3 random wrong
+    const wrong = shuffle(allGroups.filter(g => g !== q.group)).slice(0, 3);
+    const options = shuffle([q.group, ...wrong]);
+
+    const container = document.getElementById('quiz-options');
+    container.innerHTML = '';
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => handleAnswer(opt, q.group);
+      container.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(selected, correct) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+
+    const btns = document.querySelectorAll('.quiz-opt-btn');
+    btns.forEach(b => {
+      b.disabled = true;
+      if (b.textContent === correct) b.classList.add('correct');
+      if (b.textContent === selected && selected !== correct) b.classList.add('wrong');
+    });
+
+    const fb = document.getElementById('quiz-feedback');
+    if (selected === correct) {
+      quizScore++;
+      fb.textContent = '✅ 答對了！太棒！';
+      fb.style.color = '#065F46';
+    } else {
+      fb.textContent = '❌ 答錯了！正確答案是 ' + correct;
+      fb.style.color = '#991B1B';
+    }
+    document.getElementById('quiz-next-btn').disabled = false;
+    document.getElementById('quiz-next-btn').textContent =
+      quizIndex + 1 < 10 ? '下一題 →' : '查看結果 🎉';
+  }
+
+  function quizNext() {
+    quizIndex++;
+    if (quizIndex < 10) {
+      renderQuestion();
+    } else {
+      showQuizResult();
+    }
+  }
+
+  function showQuizResult() {
+    document.getElementById('quiz-game').style.display = 'none';
+    const resultEl = document.getElementById('quiz-result');
+    resultEl.style.display = 'block';
+    document.getElementById('result-score').textContent = quizScore + ' / 10';
+
+    const emojis   = ['😢','😅','🙂','😊','😄','🤩'];
+    const comments = [
+      '別灰心，多聽幾首 JYP 歌曲就會更熟悉了！🎵',
+      '繼續加油！你對某些團體已經很了解了 💪',
+      '不錯！你對 JYP 有基本的了解 👍',
+      '很好！你是 JYP 的小粉絲呢 🌟',
+      '好厲害！你對 JYP 相當熟悉 🎉',
+      '完美！你是真正的 JYP 達人！🏆'
+    ];
+    const tier = Math.min(Math.floor(quizScore / 2), 5);
+    document.getElementById('result-emoji').textContent = emojis[tier];
+    document.getElementById('result-comment').textContent = comments[tier];
+  }
+
+  /* ══════════ RANDOM SONG GACHA ══════════ */
+  const randomSongPool = [
+    { title: 'Cheer Up', group: 'TWICE', type: 'girl', year: 2016, videoId: 'c7rCyll5AeY', reason: '超洗腦的「Shy Shy Shy」加上青春元氣副歌，一聽心情立刻亮起來！' },
+    { title: 'TT', group: 'TWICE', type: 'girl', year: 2016, videoId: 'ePpPVE-GGJw', reason: '俏皮萬聖節造型與經典 TT 手勢舞，可愛到讓人忍不住跟著一起跳。' },
+    { title: 'What is Love?', group: 'TWICE', type: 'girl', year: 2018, videoId: 'i0p1bmr0EmE', reason: 'MV 致敬多部經典電影橋段，輕快甜美的旋律最適合配上一杯好心情飲料。' },
+    { title: 'FANCY', group: 'TWICE', type: 'girl', year: 2019, videoId: 'kOHB85vDuow', reason: '從甜美轉型為華麗酷甜的代表作，副歌節奏感超強，百聽不膩！' },
+    { title: 'Feel Special', group: 'TWICE', type: 'girl', year: 2019, videoId: '3ymwOvzhwHs', reason: '歌詞溫柔又充滿力量，感覺疲累的時候聽，會瞬間覺得自己被好好擁抱。' },
+    { title: 'The Feels', group: 'TWICE', type: 'girl', year: 2021, videoId: 'f5_wn8mexmM', reason: '滿溢復古迪斯可氛圍的英文單曲，從前奏就讓人想原地搖擺！' },
+    { title: 'DALLA DALLA', group: 'ITZY', type: 'girl', year: 2019, videoId: 'pNfTK39k55U', reason: '「我跟別人不一樣！」的霸氣出道曲，聽完自信值直接加滿。' },
+    { title: 'WANNABE', group: 'ITZY', type: 'girl', year: 2020, videoId: 'fE2h3lGlOsk', reason: '招牌抖肩舞帥翻全場，告訴你只要做最真實的自己就已經超棒！' },
+    { title: 'LOCO', group: 'ITZY', type: 'girl', year: 2021, videoId: 'MjCZfZfucEc', reason: '強烈中毒性的電音節奏搭配瘋狂反轉魅力，越聽越上頭！' },
+    { title: 'O.O', group: 'NMIXX', type: 'girl', year: 2022, videoId: '3GWscde8rM8', reason: '大膽的 MIXX POP 曲風拼接，一首歌像坐雲霄飛車一樣驚喜不斷。' },
+    { title: 'DICE', group: 'NMIXX', type: 'girl', year: 2022, videoId: 'p1bjnyDqI9k', reason: '華麗的爵士銅管與強力高音交錯，展現 NMIXX 超穩現場實力的神曲。' },
+    { title: 'Love Me Like This', group: 'NMIXX', type: 'girl', year: 2023, videoId: 'EDnwWcFpObo', reason: '魔性又抓耳的副歌旋律搭配超順耳和聲，通勤散步單曲循環首選！' },
+    { title: 'DASH', group: 'NMIXX', type: 'girl', year: 2024, videoId: '7UecFm_bSTU', reason: '帥氣 Groove 混搭澎湃轉調，每個段落的轉換都讓人起雞皮疙瘩！' },
+    { title: 'MIROH', group: 'Stray Kids', type: 'boy', year: 2019, videoId: 'Dab4EENTW5I', reason: '像在叢林裡全力奔跑一樣熱血沸騰，唸書或運動前聽超提神！' },
+    { title: "God's Menu", group: 'Stray Kids', type: 'boy', year: 2020, videoId: 'TQTlCHxyuu8', reason: '奠定「麻辣味音樂」傳奇的代表作，嘟嘟嘟節奏一響起瞬間燃爆全場。' },
+    { title: 'MANIAC', group: 'Stray Kids', type: 'boy', year: 2022, videoId: 'OvioeS1ZZ7o', reason: '獨特怪誕的電子音效搭上 Felix 低音砲，魅力值直接突破天際！' },
+    { title: 'S-Class', group: 'Stray Kids', type: 'boy', year: 2023, videoId: 'JsOOis4bBFg', reason: '自信滿滿的 Hip-hop 強勢節拍與華麗場景，氣場全開的「特級」神曲。' },
+    { title: 'LALALALA', group: 'Stray Kids', type: 'boy', year: 2023, videoId: 'dBDkYofMUs4', reason: '搖滾吉他混搭狂放副歌，煩惱的時候大聲喊出來超級紓壓！' },
+    { title: 'Chk Chk Boom', group: 'Stray Kids', type: 'boy', year: 2024, videoId: '0P0aQreFs8w', reason: '拉丁節奏超有型，MV 還有超驚喜重量級客串，看點滿分！' },
+    { title: 'Congratulations', group: 'DAY6', type: 'boy', year: 2015, videoId: 'x3sFsHrUyLQ', reason: '用溫柔又帶點苦澀的樂團音色唱出祝福，是 DAY6 經典不敗的出道名曲。' },
+    { title: 'You Were Beautiful', group: 'DAY6', type: 'boy', year: 2017, videoId: 'BS7tz2rAOSA', reason: '情緒層層堆疊的韓系搖滾抒情，深夜聽這首一定會被歌聲深深打動。' },
+    { title: 'I Loved You', group: 'DAY6', type: 'boy', year: 2017, videoId: 'EwLMA5XYnKI', reason: '細膩刻畫想念又放不下的酸甜情緒，每一句副歌都唱進心坎裡。' },
+    { title: 'Time of Our Life', group: 'DAY6', type: 'boy', year: 2019, videoId: 'vnS_jn2uibs', reason: '滿滿青春熱血感！聽完就像和好朋友一起迎接閃閃發光的新一頁。' },
+    { title: 'Zombie', group: 'DAY6', type: 'boy', year: 2020, videoId: 'k8gx-C7GCGU', reason: '誠實描寫日常疲憊與麻木，卻用溫暖旋律給每個努力生活的你一點安慰。' },
+    { title: 'Again & Again', group: '2PM', type: 'boy', year: 2009, videoId: 'cUgReo37ECw', reason: '二代團經典代表作！俐落又帶點心痛感的舞步與副歌至今依然超耐聽。' },
+    { title: 'Heartbeat', group: '2PM', type: 'boy', year: 2009, videoId: 'bKtvDv7eykg', reason: '戲劇張力十足的「野獸派偶像」神級舞台，前奏心跳聲一響瞬間回味無窮。' },
+    { title: 'Hands Up', group: '2PM', type: 'boy', year: 2011, videoId: 'KgrB2KBZws4', reason: '純粹快樂的派對神曲，一聽就想立刻把雙手舉起來狂歡！' },
+    { title: 'My House', group: '2PM', type: 'boy', year: 2015, videoId: 'u2pFB1dCSo4', reason: '多年後因直拍逆行爆紅的傳奇名曲，成熟又迷人的律動感讓人秒入坑。' },
+    { title: 'Just Right', group: 'GOT7', type: 'boy', year: 2015, videoId: 'vrdk3IGcau8', reason: '充滿童趣的 MV 與暖心歌詞，溫柔提醒你「現在的你剛剛好」！', note: '前 JYP 團體' },
+    { title: 'If You Do', group: 'GOT7', type: 'boy', year: 2015, videoId: 'T0iPB_JyS5g', reason: '帥氣度滿點的暗黑反轉魅力，超強節奏感與俐落腳步舞超值得重刷。', note: '前 JYP 團體' },
+    { title: 'Hard Carry', group: 'GOT7', type: 'boy', year: 2016, videoId: 'O57jr1oZDIw', reason: '能量炸裂的 EDM 舞曲，副歌一出來整個人都熱血起來！', note: '前 JYP 團體' },
+    { title: 'Never Ever', group: 'GOT7', type: 'boy', year: 2017, videoId: 'IZ1t7CwfvEc', reason: '濃烈的合成器音牆搭配深情承諾，帶你走進熱烈又堅定的告白現場。', note: '前 JYP 團體' },
+    { title: 'Happy Death Day', group: 'Xdinary Heroes', type: 'boy', year: 2021, videoId: 'fGubAEGT8f4', reason: '黑色幽默搭配爆裂搖滾樂團音效，讓人耳目一新的超酷出道曲！' },
+    { title: 'Test Me', group: 'Xdinary Heroes', type: 'boy', year: 2022, videoId: 'CL6wr7jozs8', reason: '青春叛逆感十足的高能龐克搖滾，鼓點與吉他飆起來超級爽快！' },
+    { title: "Freakin' Bad", group: 'Xdinary Heroes', type: 'boy', year: 2023, videoId: 'YSZSCQkUnx4', reason: '重低音貝斯與狂野副歌交織，想釋放壓力就放這首把音量轉大！' },
+    { title: 'Girls of the Year', group: 'VCHA', type: 'girl', year: 2024, videoId: 'rBHK8Z8cwmQ', reason: '充滿夢想與自信閃耀的全球女團出道曲，清新活力感滿分！' },
+  ];
+
+  let lastRandomIndex = -1;
+  let randomTimer = null;
+  let randomHistory = [];
+  let currentRandomSong = null;
+  let isLocalFile = window.location.protocol === 'file:';
+  let useEmbedPlayer = !isLocalFile;
+
+  function goToRandomSong() {
+    const musicNav = document.querySelector('.nav-btn[data-page="music"]');
+    showPage('music', musicNav);
+    const section = document.getElementById('gacha-section');
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => drawRandomSong(), 180);
+  }
+
+  function drawRandomSong() {
+    if (randomTimer) return; // 防止連點重複轉盤
+    const btn = document.getElementById('gacha-draw-btn');
+    const rollingEl = document.getElementById('gacha-rolling');
+    const rollingName = document.getElementById('gacha-rolling-name');
+    const cardEl = document.getElementById('gacha-card');
+    const videoWrap = document.getElementById('gacha-video-wrap');
+
+    btn.disabled = true;
+    btn.textContent = '✨ 抽選中...';
+    cardEl.classList.remove('show');
+    videoWrap.innerHTML = ''; // 暫停上一首播放
+    rollingEl.classList.add('show');
+
+    // 選出與上一首不同的歌曲
+    let targetIndex = Math.floor(Math.random() * randomSongPool.length);
+    if (randomSongPool.length > 1 && targetIndex === lastRandomIndex) {
+      targetIndex = (targetIndex + 1 + Math.floor(Math.random() * (randomSongPool.length - 1))) % randomSongPool.length;
+    }
+
+    let ticks = 0;
+    const maxTicks = 7;
+    randomTimer = setInterval(() => {
+      ticks++;
+      const preview = randomSongPool[Math.floor(Math.random() * randomSongPool.length)];
+      rollingName.textContent = '🎵 ' + preview.group + ' — ' + preview.title;
+
+      if (ticks >= maxTicks) {
+        clearInterval(randomTimer);
+        randomTimer = null;
+        lastRandomIndex = targetIndex;
+        const picked = randomSongPool[targetIndex];
+        rollingEl.classList.remove('show');
+        btn.disabled = false;
+        btn.textContent = '🎲 再抽一首！';
+        renderRandomSongCard(picked, true);
+      }
+    }, 75);
+  }
+
+  function renderPlayerArea(song) {
+    const wrap = document.getElementById('gacha-video-wrap');
+    const hint = document.getElementById('gacha-hint');
+    const modeBtn = document.getElementById('gacha-mode-btn');
+    const ytUrl = 'https://www.youtube.com/watch?v=' + song.videoId;
+    const thumbUrl = 'https://i.ytimg.com/vi/' + song.videoId + '/hqdefault.jpg';
+
+    if (useEmbedPlayer) {
+      wrap.innerHTML =
+        '<iframe ' +
+        'src="https://www.youtube.com/embed/' + song.videoId + '?rel=0&playsinline=1" ' +
+        'title="' + song.group + ' - ' + song.title + ' MV" ' +
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+        'referrerpolicy="strict-origin-when-cross-origin" ' +
+        'allowfullscreen></iframe>';
+      hint.textContent = isLocalFile
+        ? '💡 若內嵌畫面出現錯誤 153，代表本機檔案被 YouTube 阻擋，請改點右側按鈕觀看！'
+        : '💡 若播放器無法載入，可點右側直接前往 YouTube 觀看官方 MV';
+      modeBtn.textContent = '改用縮圖預覽';
+      modeBtn.style.display = 'inline-flex';
+    } else {
+      wrap.innerHTML =
+        '<a class="gacha-thumb-fallback" href="' + ytUrl + '" target="_blank" rel="noopener noreferrer" ' +
+        'style="background-image:url(\'' + thumbUrl + '\')">' +
+        '<span class="gacha-play-badge">▶</span>' +
+        '<span class="gacha-thumb-caption">點擊前往 YouTube 觀看《' + song.title + '》官方 MV</span>' +
+        '</a>';
+      hint.textContent = '💡 偵測到直接開啟本機檔案（YouTube 會阻擋內嵌播放），點擊縮圖即可觀看官方 MV！';
+      modeBtn.textContent = '嘗試內嵌播放';
+      modeBtn.style.display = 'inline-flex';
+    }
+  }
+
+  function toggleEmbedMode() {
+    useEmbedPlayer = !useEmbedPlayer;
+    if (currentRandomSong) renderPlayerArea(currentRandomSong);
+  }
+
+  function renderRandomSongCard(song, addToHistory) {
+    currentRandomSong = song;
+    const cardEl = document.getElementById('gacha-card');
+    const groupPill = document.getElementById('gacha-group-pill');
+    const notePill = document.getElementById('gacha-note-pill');
+
+    document.getElementById('gacha-song-title').textContent = '🎵 ' + song.title;
+    groupPill.textContent = (song.type === 'girl' ? '👩 ' : '👨 ') + song.group;
+    groupPill.style.background = song.type === 'girl' ? 'var(--girl-tag)' : 'var(--boy-tag)';
+    groupPill.style.color = song.type === 'girl' ? 'var(--girl-tag-text)' : 'var(--boy-tag-text)';
+
+    document.getElementById('gacha-year-pill').textContent = '📅 ' + song.year;
+
+    if (song.note) {
+      notePill.textContent = 'ℹ️ ' + song.note;
+      notePill.style.display = 'inline-flex';
+    } else {
+      notePill.style.display = 'none';
+    }
+
+    document.getElementById('gacha-reason').innerHTML = '<strong>✨ 推薦理由：</strong>' + song.reason;
+
+    const ytUrl = 'https://www.youtube.com/watch?v=' + song.videoId;
+    document.getElementById('gacha-yt-link').href = ytUrl;
+    renderPlayerArea(song);
+
+    cardEl.classList.remove('show');
+    void cardEl.offsetWidth; // 重新觸發進場動畫
+    cardEl.classList.add('show');
+
+    if (addToHistory) {
+      randomHistory = [song, ...randomHistory.filter(s => s.videoId !== song.videoId)].slice(0, 5);
+      renderRandomHistory();
+    }
+  }
+
+  function renderRandomHistory() {
+    const wrap = document.getElementById('gacha-history');
+    const list = document.getElementById('gacha-history-list');
+    if (randomHistory.length < 2) {
+      wrap.classList.remove('show');
+      return;
+    }
+    wrap.classList.add('show');
+    list.innerHTML = '';
+    randomHistory.forEach(s => {
+      const chip = document.createElement('button');
+      chip.className = 'gacha-history-chip';
+      chip.textContent = s.group + ' · ' + s.title;
+      chip.onclick = () => {
+        renderRandomSongCard(s, false);
+        document.getElementById('gacha-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      };
+      list.appendChild(chip);
+    });
+  }
+
+  /* ══════════ MUSIC ══════════ */
+  const musicData = {
+    cute: [
+      { title: 'TT', group: 'TWICE', year: 2016, videoId: 'ePpPVE-GGJw' },
+      { title: 'Cheer Up', group: 'TWICE', year: 2016, videoId: 'c7rCyll5AeY' },
+      { title: 'Fancy', group: 'TWICE', year: 2019, videoId: 'kOHB85vDuow' },
+      { title: 'DALLA DALLA', group: 'ITZY', year: 2019, videoId: 'pNfTK39k55U' },
+      { title: 'Wannabe', group: 'ITZY', year: 2020, videoId: 'fE2h3lGlOsk' },
+    ],
+    hype: [
+      { title: "God's Menu", group: 'Stray Kids', year: 2020, videoId: 'TQTlCHxyuu8' },
+      { title: 'MIROH', group: 'Stray Kids', year: 2019, videoId: 'Dab4EENTW5I' },
+      { title: 'DOMINO', group: 'Stray Kids', year: 2021, videoId: 'GH66aDut538' },
+      { title: 'Heartbeat', group: '2PM', year: 2009, videoId: 'bKtvDv7eykg' },
+      { title: 'Hard Carry', group: 'GOT7', year: 2016, videoId: 'O57jr1oZDIw' },
+    ],
+    sad: [
+      { title: 'I Loved You', group: 'DAY6', year: 2017, videoId: 'EwLMA5XYnKI' },
+      { title: 'Congratulations', group: 'DAY6', year: 2015, videoId: 'x3sFsHrUyLQ' },
+      { title: 'If You Do', group: 'GOT7', year: 2015, videoId: 'T0iPB_JyS5g' },
+      { title: 'Love Me Like This', group: 'NMIXX', year: 2023, videoId: 'EDnwWcFpObo' },
+    ],
+    chill: [
+      { title: 'Sunrise', group: 'DAY6', year: 2018 },
+      { title: 'My Page', group: 'Stray Kids', year: 2020 },
+      { title: 'O.O', group: 'NMIXX', year: 2022, videoId: '3GWscde8rM8' },
+      { title: 'Again & Again', group: '2PM', year: 2009, videoId: 'cUgReo37ECw' },
+    ],
+  };
+
+  const moodLabels = {
+    cute: { label: '可愛 / 開心 🌸', color: '#F9A8D4' },
+    hype: { label: '帥氣 / 有力量 💪', color: '#93C5FD' },
+    sad:  { label: '悲傷 / 思念 🥺',  color: '#C4B5FD' },
+    chill:{ label: '放鬆 / 舒服 😌',  color: '#6EE7B7' },
+  };
+
+  function showMusic(mood, btn) {
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const songs = musicData[mood];
+    const info = moodLabels[mood];
+    const resultEl = document.getElementById('music-result');
+
+    let html = '<div class="music-result-title"><span style="background:' + info.color + ';padding:4px 12px;border-radius:50px;font-size:0.85rem;">' + info.label + '</span> 推薦歌單</div>';
+    songs.forEach(s => {
+      const link = s.videoId
+        ? 'https://www.youtube.com/watch?v=' + s.videoId
+        : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s.group + ' ' + s.title);
+      const linkText = s.videoId ? '▶ MV' : '🔍 搜尋';
+      html += '<div class="song-card"><div class="song-card-left"><div class="song-title">🎵 ' + s.title + '</div><div class="song-group">' + s.group + '</div></div><div class="song-card-right"><span class="song-year">' + s.year + '</span><a class="song-mv-mini" href="' + link + '" target="_blank" rel="noopener noreferrer">' + linkText + '</a></div></div>';
+    });
+
+    resultEl.innerHTML = html;
+    resultEl.classList.add('show');
+  }
+
+  /* ── Init ── */
+  startQuiz();
+</script>
+</body>
+</html>
